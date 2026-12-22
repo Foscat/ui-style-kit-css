@@ -37,6 +37,27 @@ an existing classed link retains its preset defaults. Control presentation adds
 inline alignment and uses `--usk-link-gap`; it does not turn navigation into a
 button action or replace the application's accessible name.
 
+## Control icon geometry
+
+An icon's SVG retains the size requested through the icon element's public
+`size` attribute. The icon-only button provides a 1.5rem default when that
+attribute is omitted. Compound icon slots grow with the artwork, inherit the
+action foreground, and have no additional spacing floor. The surrounding
+control provides a minimum 44px target for scalable artwork and can grow to
+fit a larger icon.
+
+```html
+<button class="usk-button usk-icon-button interactive-surface"
+  data-surface-variant="accent" data-surface-level="2" aria-label="Open menu">
+  <span class="usk-button__icon">
+    <usk-icon name="menu" variant="monochrome" size="1.75rem"></usk-icon>
+  </span>
+</button>
+```
+
+For a filled action, one-color artwork uses the paired control foreground.
+The icon collection still chooses the artwork family from the active preset. Preset reduced-motion rules disable transitions so inherited control ink updates immediately with appearance changes.
+
 ## Card density
 
 ```html

@@ -451,15 +451,17 @@ test('studio controls reflect the selected library palette and mode without chan
   await expect(page.locator('body')).toHaveAttribute('data-ui', 'minimal-saas');
   await expect(page.locator('body')).toHaveAttribute('data-theme', 'midnight-gold');
   await expect(page.locator('body')).toHaveAttribute('data-mode', 'dark');
-  const gold = await page
-    .locator('#customize')
-    .evaluate((node) => getComputedStyle(node).backgroundImage);
+  const customize = page.locator('#customize');
+  // A filled bridge action follows its semantic color pair across palette switches.
+  // Decorative preset gradients must not conceal the selected control fill.
+  await expect(customize).toHaveCSS('background-image', 'none');
+  const gold = await customize.evaluate((node) => getComputedStyle(node).backgroundColor);
   await page.selectOption('#themeSelect', 'arctic-indigo');
   await expect(page.locator('body')).toHaveAttribute('data-theme', 'arctic-indigo');
-  const indigo = await page
-    .locator('#customize')
-    .evaluate((node) => getComputedStyle(node).backgroundImage);
-  expect(indigo).not.toBe(gold);
+  await expect
+    .poll(() => customize.evaluate((node) => getComputedStyle(node).backgroundColor))
+    .not.toBe(gold);
+  await expect(customize).toHaveCSS('background-image', 'none');
   await page.selectOption('#themeSelect', '');
   await expect(page.locator('body')).not.toHaveAttribute('data-theme');
 });

@@ -8,9 +8,13 @@ All notable changes to **UI Style Kit CSS** will be documented here.
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-22
+
+- Preserve paired semantic action paint across all three elevation levels, including presets whose decorative gradients covered the selected fill. Preserve authored control icon dimensions and enlarge icon-only defaults to 1.5rem, with rendered contrast and geometry regressions across the public appearance catalog. Disable preset transitions in reduced-motion mode so inherited action ink updates with the selected appearance.
 - Replace inconsistent custom select symbols with shared, font-independent down indicators while preserving preset colors, native keyboard behavior, listboxes, RTL placement and forced-colors controls. Neo Noir retains its platform indicator.
 - Include Layout setup in exported compositions, retain corners and scoped palette edits in the complete reference, and show palette/corner context in compact controls. Corner-only changes preserve the mounted preview and palette work, including choices made during an asynchronous mount.
 - Preserve identical generated assets and documentation without rewriting them; version generated HTML before writing and keep one demo-manifest owner.
+- Refresh the ESLint development dependency graph to patched cross-spawn 7.1.2 and minimatch 11.0.21.
 
 ## [2.8.0] - 2026-11-16
 

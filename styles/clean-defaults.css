@@ -68,6 +68,47 @@
   gap: var(--usk-link-gap, .5rem);
 }
 
+/**
+ * Control icon artwork supplies its own optical inset and authored size.
+ * Preserve that geometry instead of applying generic element spacing to it.
+ */
+[data-ui][data-mode] :where(button, a[href], [role="button"], [role="tab"], summary) usk-icon {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+/**
+ * Icon-only actions containing the scalable custom artwork keep a usable
+ * target and can grow with the icon. Compact preset text glyph controls retain
+ * their authored dimensions.
+ */
+[data-ui][data-mode] :where(
+  [class~="usk-icon-button"],
+  [class~="ui-icon-button"],
+  [class$="-icon-button"],
+  [class*="-icon-button "]
+):has(usk-icon) {
+  inline-size: max-content;
+  block-size: auto;
+  min-inline-size: max(2.75rem, var(--usk-native-control-min-block-size, 2.75rem));
+  min-block-size: max(2.75rem, var(--usk-native-control-min-block-size, 2.75rem));
+  padding-block: var(--usk-compact-padding-block-min, .125rem);
+  padding-inline: var(--usk-compact-padding-inline-min, .25rem);
+}
+
+/** Icon-only controls provide a readable default while honoring the public size attribute. */
+[data-ui][data-mode] :where(
+  [class~="usk-icon-button"],
+  [class~="ui-icon-button"],
+  [class$="-icon-button"],
+  [class*="-icon-button "]
+) usk-icon:not([size]) {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
 /** Keeps semantic state paint paired when a preset also owns broad anchor or input rules. */
 [data-ui][data-mode] :where(
   [class~="usk-pagination-link"][aria-current="page"],

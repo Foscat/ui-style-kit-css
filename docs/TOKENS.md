@@ -350,7 +350,7 @@ data-surface-variant="primary|secondary|accent|subtle|warning|danger"
 data-surface-level="1|2|3"
 ```
 
-The bridge defines visible state layer tokens for hover, active, and focus plus level tokens such as `--interactive-surface-level-1-bg`, `--interactive-surface-level-2-bg`, and `--interactive-surface-level-3-bg`.
+The bridge defines visible state layer tokens for hover, active, and focus plus level tokens such as `--interactive-surface-level-1-bg`, `--interactive-surface-level-2-bg`, and `--interactive-surface-level-3-bg`. The filled `primary`, `secondary`, `accent`, `warning`, and `danger` variants use their semantic background at all three levels. Level-specific borders and shadows express depth. Action controls clear preset background images that would obscure the selected semantic fill, while native select and field affordances retain their own image paint.
 
 ## Typography tokens
 

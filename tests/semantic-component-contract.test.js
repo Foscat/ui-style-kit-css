@@ -738,14 +738,14 @@ test('generated semantic aliases never require descendant data-ui roots', () => 
 });
 
 test('selector alias generation preserves reviewed declaration artifacts byte-for-byte', () => {
-  /** Locks reviewed declarations, including shared select arrows, native Clay RGB routing, AA ink and exact Paper textures. */
+  /** Locks reviewed declarations, including shared select arrows, native Clay RGB routing, AA ink, exact Paper textures, and accessible action paint and geometry. */
   assert.deepEqual(declarationArtifactFacts('dist/ui-style-kit.visual.css'), {
-    count: 36999,
-    sha256: '234ffbba089916524ca164a49c7ac634e178561b0ec729990599429378e5d07d'
+    count: 37011,
+    sha256: '6877c7302085fb6defe8727202f31c609079d888f94ee3de2f67eea43b19b466'
   });
   assert.deepEqual(declarationArtifactFacts('dist/ui-style-kit.css'), {
-    count: 37450,
-    sha256: 'ac86aaf1ae662acd622dd869f9e34e18c979113e939af653d9fb9808776efcf3'
+    count: 37462,
+    sha256: '8c923f19abd3d936da1e69bd5b356897eb37a9fbe2b75f4343b7459e81455355'
   });
 });
 

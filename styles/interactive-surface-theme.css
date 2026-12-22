@@ -113,6 +113,43 @@
   --interactive-surface-border-color: var(--interactive-surface-variant-danger-border-color);
 }
 
+/**
+ * Filled semantic variants retain their paired foreground and background at
+ * every elevation. Borders and shadows express depth without replacing the
+ * semantic fill with a quiet surface or a blend toward another variant.
+ */
+:where([data-ui][data-mode]) .interactive-surface:is(
+  [data-surface-variant="primary"],
+  [data-surface-variant="secondary"],
+  [data-surface-variant="accent"],
+  [data-surface-variant="warning"],
+  [data-surface-variant="danger"]
+) {
+  --interactive-surface-level-1-bg: var(--interactive-surface-bg);
+  --interactive-surface-level-3-bg: var(--interactive-surface-bg);
+}
+
+/** Remove preset action gradients that would cover the selected semantic fill. */
+:where([data-ui][data-mode]) .interactive-surface:is(
+  [data-surface-variant="primary"],
+  [data-surface-variant="secondary"],
+  [data-surface-variant="accent"],
+  [data-surface-variant="warning"],
+  [data-surface-variant="danger"]
+):where(
+  button,
+  a,
+  input:is([type="button"], [type="submit"], [type="reset"]),
+  [role="button"],
+  [role="tab"],
+  [class~="usk-button"],
+  [class~="ui-button"],
+  [class~="usk-icon-button"],
+  [class~="ui-icon-button"]
+) {
+  background-image: none;
+}
+
 /* Level selectors select paint depth without taking ownership of interaction states. */
 :where([data-ui][data-mode]) .interactive-surface[data-surface-level="1"] {
   --interactive-surface-level-bg: var(--interactive-surface-level-1-bg);

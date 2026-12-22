@@ -1,5 +1,5 @@
 /*!
- * UI Style Kit CSS v2.9.0
+ * UI Style Kit CSS v2.9.1
  * CSS theme and UI style preset library.
  * License: MIT
  */
@@ -4063,6 +4063,47 @@
   gap: var(--usk-link-gap, .5rem);
 }
 
+/**
+ * Control icon artwork supplies its own optical inset and authored size.
+ * Preserve that geometry instead of applying generic element spacing to it.
+ */
+[data-ui][data-mode] :where(button, a[href], [role="button"], [role="tab"], summary) usk-icon {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+/**
+ * Icon-only actions containing the scalable custom artwork keep a usable
+ * target and can grow with the icon. Compact preset text glyph controls retain
+ * their authored dimensions.
+ */
+[data-ui][data-mode] :where(
+  [class~="usk-icon-button"],
+  [class~="ui-icon-button"],
+  [class$="-icon-button"],
+  [class*="-icon-button "]
+):has(usk-icon) {
+  inline-size: max-content;
+  block-size: auto;
+  min-inline-size: max(2.75rem, var(--usk-native-control-min-block-size, 2.75rem));
+  min-block-size: max(2.75rem, var(--usk-native-control-min-block-size, 2.75rem));
+  padding-block: var(--usk-compact-padding-block-min, .125rem);
+  padding-inline: var(--usk-compact-padding-inline-min, .25rem);
+}
+
+/** Icon-only controls provide a readable default while honoring the public size attribute. */
+[data-ui][data-mode] :where(
+  [class~="usk-icon-button"],
+  [class~="ui-icon-button"],
+  [class$="-icon-button"],
+  [class*="-icon-button "]
+) usk-icon:not([size]) {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
 /** Keeps semantic state paint paired when a preset also owns broad anchor or input rules. */
 [data-ui][data-mode] :where(
   [class~="usk-pagination-link"][aria-current="page"],
@@ -5676,7 +5717,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="minimal-saas"] *, [data-ui="minimal-saas"] :before, [data-ui="minimal-saas"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -7400,7 +7441,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="bento"] *, [data-ui="bento"] :before, [data-ui="bento"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -11621,7 +11662,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="maximalist"] *, [data-ui="maximalist"] :before, [data-ui="maximalist"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -12266,8 +12307,8 @@
   }
 
   .max-icon-button>:where(span), :where([data-ui="maximalist"]) .usk-icon-button>:where(span), :where([data-ui="maximalist"]) .ui-icon-button>:where(span) {
-    block-size: 1.5rem;
-    inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+    min-inline-size: 1.5rem;
   }
 
   .max-card-service > .max-icon-medallion > :where(span) {
@@ -13911,7 +13952,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="bauhaus"] *, [data-ui="bauhaus"] :before, [data-ui="bauhaus"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -17806,7 +17847,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="tactile"] *, [data-ui="tactile"] :before, [data-ui="tactile"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -20846,7 +20887,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="neumorphism"] *, [data-ui="neumorphism"] :before, [data-ui="neumorphism"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -22648,7 +22689,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="retrofuturism"] *, [data-ui="retrofuturism"] :before, [data-ui="retrofuturism"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -23725,7 +23766,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     [data-ui="brutalism"] *, [data-ui="brutalism"] :before, [data-ui="brutalism"] :after {
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
     }
   }
@@ -24150,7 +24191,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="brutalism"] *, [data-ui="brutalism"] :before, [data-ui="brutalism"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -25003,7 +25044,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     [data-ui="cyberpunk"] *, [data-ui="cyberpunk"] :before, [data-ui="cyberpunk"] :after {
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
     }
   }
@@ -25542,7 +25583,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="cyberpunk"] *, [data-ui="cyberpunk"] :before, [data-ui="cyberpunk"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -27686,7 +27727,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     [data-ui="y2k"] *, [data-ui="y2k"] :before, [data-ui="y2k"] :after {
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
     }
   }
@@ -28217,7 +28258,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="y2k"] *, [data-ui="y2k"] :before, [data-ui="y2k"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -29712,7 +29753,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     [data-ui="retro-glass"] *, [data-ui="retro-glass"] :before, [data-ui="retro-glass"] :after {
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
     }
   }
@@ -30387,7 +30428,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="retro-glass"] *, [data-ui="retro-glass"] :before, [data-ui="retro-glass"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -33214,7 +33255,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="editorial-luxe"] *, [data-ui="editorial-luxe"] :before, [data-ui="editorial-luxe"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -35689,7 +35730,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="organic-modern"] *, [data-ui="organic-modern"] :before, [data-ui="organic-modern"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -39028,7 +39069,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="industrial-utility"] *, [data-ui="industrial-utility"] :before, [data-ui="industrial-utility"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -40343,7 +40384,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="industrial-utility"] *, [data-ui="industrial-utility"] :before, [data-ui="industrial-utility"] :after {
       scroll-behavior: auto !important;
-      transition-duration: .001ms !important;
+      transition: none !important;
       animation-duration: .001ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -42660,7 +42701,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="technical-blueprint"] *, [data-ui="technical-blueprint"] :before, [data-ui="technical-blueprint"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -45437,7 +45478,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="art-deco"] *, [data-ui="art-deco"] :before, [data-ui="art-deco"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -49724,7 +49765,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="clay"] *, [data-ui="clay"] :before, [data-ui="clay"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -53213,7 +53254,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="data-terminal"] *, [data-ui="data-terminal"] :before, [data-ui="data-terminal"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -55562,7 +55603,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="paper-editorial"] *, [data-ui="paper-editorial"] :before, [data-ui="paper-editorial"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }
@@ -56665,7 +56706,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     [data-ui="paper-editorial"] *, [data-ui="paper-editorial"] :before, [data-ui="paper-editorial"] :after {
-      transition-duration: .001ms !important;
+      transition: none !important;
       animation-duration: .001ms !important;
     }
   }
@@ -58932,7 +58973,7 @@
   @media (prefers-reduced-motion: reduce) {
     [data-ui="neo-noir"] *, [data-ui="neo-noir"] :before, [data-ui="neo-noir"] :after {
       scroll-behavior: auto !important;
-      transition-duration: 1ms !important;
+      transition: none !important;
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
     }

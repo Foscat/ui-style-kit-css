@@ -1,5 +1,9 @@
 # Publishing
 
+## 2.9.1 action accessibility patch
+
+Complete the local release gate, merge the reviewed release branch into main and create the matching `v2.9.1` GitHub release through the normal version-alignment and npm publication workflows. See [the 2.9.1 release notes](RELEASE-2.9.1.md). The fixed-version historical publishers remain bound to their original artifacts.
+
 ## 2.9.0 guided corners artifact
 
 The fixed-version `.github/workflows/publish-guided-corners.yml` workflow publishes only the independently reviewed 2.9.0 package artifact. Use its continuation path to verify the retained artifact and complete public readback or release creation without republishing. See [the 2.9.0 release notes](RELEASE-2.9.0.md).
