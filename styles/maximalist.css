@@ -915,7 +915,7 @@
 .max-progress-bar { background: linear-gradient(90deg, var(--max-warning), var(--max-accent), var(--max-primary)); }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-ui="maximalist"] *, [data-ui="maximalist"] *::before, [data-ui="maximalist"] *::after { scroll-behavior: auto !important; transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  [data-ui="maximalist"] *, [data-ui="maximalist"] *::before, [data-ui="maximalist"] *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
 }
 @media (prefers-contrast: more) {
   [data-ui="maximalist"] { --max-border-alpha: 1; --max-focus-alpha: .75; }
@@ -1585,9 +1585,10 @@
   stroke-width: 3.25;
 }
 
+/** Preserve the minimum glyph frame while allowing larger authored artwork to fit. */
 .max-icon-button > :where(span) {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
 }
 
 .max-card-service > .max-icon-medallion > :where(span) {

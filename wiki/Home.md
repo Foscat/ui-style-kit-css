@@ -2,7 +2,7 @@
 
 UI Style Kit CSS is a CSS-only visual style library with 20 UI systems, 25 shared color themes, and 3 display modes.
 
-Version `v2.9.0` is a compatible minor release that adds opt-in guided corner choices across all 20 presets while preserving authored defaults and independent avatar geometry. The canonical `.usk-*` API and existing v2 entrypoints remain compatible.
+Version `v2.9.1` is a compatible patch release that repairs action foreground and background contrast, control icon sizing, and reduced-motion appearance changes across the published presets. The canonical `.usk-*` API and existing v2 entrypoints remain compatible.
 
 Use this wiki as the canonical reference for setup, theming, class naming, and style coverage.
 

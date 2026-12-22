@@ -92,7 +92,7 @@ test('normal UI preflight queries all six exact minimum and current ecosystem ve
     '/layout-style-css/3.0.0',
     '/layout-style-css/3.2.3',
     '/ui-style-kit-css/2.1.0',
-    '/ui-style-kit-css/2.9.0'
+    '/ui-style-kit-css/2.9.1'
   ]);
 });
 

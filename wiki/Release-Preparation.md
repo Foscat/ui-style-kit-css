@@ -1,10 +1,10 @@
 # Release Preparation
 
-The current local target is `ui-style-kit-css@2.9.0` (compatible minor version). The package version, lockfile,
+The current local target is `ui-style-kit-css@2.9.1` (compatible patch version). The package version, lockfile,
 manifest, generated bundle banners, README, changelog, and maintained documentation
 must agree before publication.
 
-This release adds guided corner choices across all 20 presets while preserving authored defaults and independent avatar geometry. Scope and publication boundaries are documented in [the 2.9.0 notes](https://github.com/Foscat/ui-style-kit-css/blob/main/docs/RELEASE-2.9.0.md). The fixed-version publisher verifies the admitted source and can resume from its immutable artifact without republishing.
+This release repairs semantic action paint across all three elevations, control icon sizing, and immediate color inheritance during reduced-motion appearance changes. See [the 2.9.1 notes](https://github.com/Foscat/ui-style-kit-css/blob/main/docs/RELEASE-2.9.1.md) for scope and use the established release verification and npm publishing workflow.
 
 Run focused regressions during development. At final verification, rebuild assets,
 check CSS lint, documented imports, semantic contracts, contrast, compatibility,
